@@ -1,0 +1,51 @@
+const now = new Date()
+const subHours = (date, h) => new Date(date.getTime() - h * 3_600_000)
+const addHours = (date, h) => new Date(date.getTime() + h * 3_600_000)
+
+export const INITIAL_BLOCKERS = [
+  {
+    blocker_id: 'blocker-pre-001',
+    channel_name: 'backend-team',
+    message_id: 'msg-007',
+    message_link: '#backend-team › msg-007',
+    blocker_summary: 'Payment API staging credentials pending finance approval — Sara Kim blocked',
+    blocking_party: 'finance',
+    blocked_party: 'Sara Kim',
+    detected_at: subHours(now, 55),
+    status: 'escalated',
+    age_hours: 55,
+    snooze_until: null,
+    jira_ticket_id: 'PLAT-441',
+    jira_ticket_url: 'https://jira.example.com/browse/PLAT-441',
+  },
+  {
+    blocker_id: 'blocker-pre-002',
+    channel_name: 'backend-team',
+    message_id: 'msg-004',
+    message_link: '#backend-team › msg-004',
+    blocker_summary: 'Rate-limiter PR blocked waiting on write-access reviewer — 3 days idle',
+    blocking_party: null,
+    blocked_party: 'Lin Wei',
+    detected_at: subHours(now, 72),
+    status: 'resolved',
+    age_hours: 67,
+    snooze_until: null,
+    jira_ticket_id: null,
+    jira_ticket_url: null,
+  },
+  {
+    blocker_id: 'blocker-pre-003',
+    channel_name: 'platform-eng',
+    message_id: 'msg-008',
+    message_link: '#platform-eng › msg-008',
+    blocker_summary: 'Production deployment window not approved — Dev Sharma blocked since Monday',
+    blocking_party: 'ops',
+    blocked_party: 'Dev Sharma',
+    detected_at: subHours(now, 44),
+    status: 'snoozed',
+    age_hours: 44,
+    snooze_until: addHours(now, 4),
+    jira_ticket_id: null,
+    jira_ticket_url: null,
+  },
+]
